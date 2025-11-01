@@ -114,10 +114,10 @@ impl Secret {
     pub async fn get(&self) -> Result<String> {
         match self {
             Self::Empty => {
-                return Err(Error::GetEmptySecretError);
+                Err(Error::GetEmptySecretError)
             }
             Self::Raw(secret) => {
-                return Ok(secret.clone());
+                Ok(secret.clone())
             }
             #[cfg(feature = "command")]
             Self::Command(cmd) => {
@@ -151,10 +151,10 @@ impl Secret {
     pub async fn find(&self) -> Result<Option<String>> {
         match self {
             Self::Empty => {
-                return Ok(None);
+                Ok(None)
             }
             Self::Raw(secret) => {
-                return Ok(Some(secret.clone()));
+                Ok(Some(secret.clone()))
             }
             #[cfg(feature = "command")]
             Self::Command(cmd) => {

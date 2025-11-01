@@ -3,10 +3,10 @@
 //! An email is composed of two things:
 //!
 //! - The **envelope**, which contains an identifier, some flags and
-//! few headers.
+//!   few headers.
 //!
 //! - The **message**, which is the raw content of the email (header +
-//! body).
+//!   body).
 //!
 //! This module also contains stuff related to email configuration and
 //! synchronization.

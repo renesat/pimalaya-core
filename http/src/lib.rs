@@ -36,6 +36,12 @@ pub struct Client {
     agent: Agent,
 }
 
+impl Default for Client {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Client {
     /// Creates a new HTTP client with sane defaults.
     pub fn new() -> Self {

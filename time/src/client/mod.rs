@@ -39,7 +39,7 @@ pub trait Client: Send + Sync {
                 ErrorKind::InvalidData,
                 format!("invalid response: {res:?}"),
             )),
-            Err(err) => Err(Error::new(ErrorKind::Other, err)),
+            Err(err) => Err(Error::other(err)),
         }
     }
 
@@ -56,7 +56,7 @@ pub trait Client: Send + Sync {
                 ErrorKind::InvalidData,
                 format!("invalid response: {res:?}"),
             )),
-            Err(err) => Err(Error::new(ErrorKind::Other, err)),
+            Err(err) => Err(Error::other(err)),
         }
     }
 
@@ -70,7 +70,7 @@ pub trait Client: Send + Sync {
                 ErrorKind::InvalidData,
                 format!("invalid response: {res:?}"),
             )),
-            Err(err) => Err(Error::new(ErrorKind::Other, err)),
+            Err(err) => Err(Error::other(err)),
         }
     }
 
@@ -84,7 +84,7 @@ pub trait Client: Send + Sync {
                 ErrorKind::InvalidData,
                 format!("invalid response: {res:?}"),
             )),
-            Err(err) => Err(Error::new(ErrorKind::Other, err)),
+            Err(err) => Err(Error::other(err)),
         }
     }
 
@@ -98,7 +98,7 @@ pub trait Client: Send + Sync {
                 ErrorKind::InvalidData,
                 format!("invalid response: {res:?}"),
             )),
-            Err(err) => Err(Error::new(ErrorKind::Other, err)),
+            Err(err) => Err(Error::other(err)),
         }
     }
 
@@ -112,7 +112,7 @@ pub trait Client: Send + Sync {
                 ErrorKind::InvalidData,
                 format!("invalid response: {res:?}"),
             )),
-            Err(err) => Err(Error::new(ErrorKind::Other, err)),
+            Err(err) => Err(Error::other(err)),
         }
     }
 }

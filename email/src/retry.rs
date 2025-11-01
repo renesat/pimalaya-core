@@ -28,14 +28,14 @@ impl Retry {
     pub fn next<T>(&mut self, res: Result<T>) -> RetryState<T> {
         match res.ok() {
             Some(res) => {
-                return RetryState::Ok(res);
+                RetryState::Ok(res)
             }
             None if self.attempts < 3 => {
                 self.attempts += 1;
-                return RetryState::Retry;
+                RetryState::Retry
             }
             None => {
-                return RetryState::TimedOut;
+                RetryState::TimedOut
             }
         }
     }

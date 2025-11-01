@@ -116,7 +116,7 @@ impl<S: AsyncRead + AsyncWrite + Unpin> AsyncRead for BufStream<S> {
 
         let this = self.get_mut();
         let mut buf = Cursor::new(buf);
-        let write = pin!(buf.write(&this.read_buffer.as_slice()));
+        let write = pin!(buf.write(this.read_buffer.as_slice()));
         let count = ready!(write.poll(cx))?;
         Poll::Ready(this.read_buffer.sync(count))
     }

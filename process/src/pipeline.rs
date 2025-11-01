@@ -104,7 +104,7 @@ impl fmt::Display for Pipeline {
         let mut glue = "";
 
         for cmd in self.iter() {
-            write!(f, "{glue}{}", cmd.to_string())?;
+            write!(f, "{glue}{}", cmd)?;
             glue = " | ";
         }
 

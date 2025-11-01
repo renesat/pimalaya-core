@@ -3,7 +3,7 @@
 //! This core concept of this module is the [Address] structure, which
 //! represents an email envelope address.
 
-use std::hash::{Hash, Hasher};
+use std::{fmt, hash::{Hash, Hasher}};
 
 /// The email envelope address.
 ///
@@ -29,11 +29,11 @@ impl PartialEq for Address {
     }
 }
 
-impl ToString for Address {
-    fn to_string(&self) -> String {
+impl fmt::Display for Address {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match &self.name {
-            Some(name) => format!("{name} <{}>", self.addr),
-            None => self.addr.clone(),
+            Some(name) => write!(f, "{name} <{}>", self.addr),
+            None => write!(f, "{}", self.addr),
         }
     }
 }

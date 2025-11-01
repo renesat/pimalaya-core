@@ -6,6 +6,7 @@
 use std::{
     ops::{Deref, DerefMut},
     process::Stdio,
+    fmt,
 };
 
 #[cfg(feature = "async-std")]
@@ -176,9 +177,9 @@ impl From<Command> for String {
     }
 }
 
-impl ToString for Command {
-    fn to_string(&self) -> String {
-        self.inner.clone()
+impl fmt::Display for Command {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "{}", self.inner)
     }
 }
 

@@ -418,7 +418,7 @@ impl MimeBodyInterpreter {
                 let html = Self::escape_mml_markup(html);
                 tpl.push_str(&html);
             } else {
-                let html = html2text(&html);
+                let html = html2text(html);
                 let html = Self::escape_mml_markup(html);
 
                 if self.show_parts {

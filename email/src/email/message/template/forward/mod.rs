@@ -71,9 +71,9 @@ pub struct ForwardTemplateBuilder<'a> {
 }
 
 impl<'a> ForwardTemplateBuilder<'a> {
+
     /// Creates a forward template builder from an account
     /// configuration and a message references.
-
     pub fn new(msg: &'a Message, config: Arc<AccountConfig>) -> Self {
         let interpreter = config
             .generate_tpl_interpreter()

@@ -21,8 +21,8 @@
 //! - [`Backend`], a basic backend instance exposing features directly
 //!
 //! - [`BackendPool`], a backend where multiple contexts are
-//! built and put in a pool, which allow you to execute features in
-//! parallel
+//!   built and put in a pool, which allow you to execute features in
+//!   parallel
 //!
 //! You can create your own instance by implementing the
 //! [`AsyncTryIntoBackendFeatures`] trait.
