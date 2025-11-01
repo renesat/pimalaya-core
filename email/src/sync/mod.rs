@@ -20,7 +20,6 @@ use std::{
     sync::Arc,
 };
 
-use advisory_lock::{AdvisoryFileLock, FileLockMode};
 use dirs::{cache_dir, runtime_dir};
 use once_cell::sync::Lazy;
 use tracing::debug;
@@ -416,7 +415,7 @@ where
             .open(&left_lock_file_path)
             .map_err(|err| Error::OpenLockFileError(err, left_lock_file_path.clone()))?;
         left_lock_file
-            .try_lock(FileLockMode::Exclusive)
+            .try_lock()
             .map_err(|err| Error::LockFileError(err, left_lock_file_path.clone()))?;
 
         let right_lock_file_path = RUNTIME_DIR.join(format!("{}.lock", self.right_hash));
@@ -428,7 +427,7 @@ where
             .open(&right_lock_file_path)
             .map_err(|err| Error::OpenLockFileError(err, right_lock_file_path.clone()))?;
         right_lock_file
-            .try_lock(FileLockMode::Exclusive)
+            .try_lock()
             .map_err(|err| Error::LockFileError(err, right_lock_file_path.clone()))?;
 
         let mut left_cache_builder = self.get_left_cache_builder()?;

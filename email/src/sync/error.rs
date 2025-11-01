@@ -1,6 +1,5 @@
-use std::{io, path::PathBuf, result};
+use std::{io, path::PathBuf, result, fs::TryLockError};
 
-use advisory_lock::FileLockError;
 use thiserror::Error;
 
 use crate::{email, folder, AnyBoxedError};
@@ -14,9 +13,9 @@ pub enum Error {
     #[error("cannot open sync lock file at {1}")]
     OpenLockFileError(#[source] io::Error, PathBuf),
     #[error("cannot lock sync file at {1}")]
-    LockFileError(#[source] FileLockError, PathBuf),
+    LockFileError(#[source] TryLockError, PathBuf),
     #[error("cannot unlock sync file at {1}")]
-    UnlockFileError(#[source] FileLockError, PathBuf),
+    UnlockFileError(#[source] io::Error, PathBuf),
     #[error("cannot get sync cache directory")]
     GetCacheDirectorySyncError,
     #[error("cannot sync folders")]
