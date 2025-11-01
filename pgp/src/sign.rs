@@ -20,8 +20,8 @@ use crate::{
 
 #[derive(Debug)]
 pub enum PublicKeyOrSubkey {
-    Key(PublicKey),
-    Subkey(PublicSubkey),
+    Key(Box<PublicKey>),
+    Subkey(Box<PublicSubkey>),
 }
 
 #[derive(Debug)]
@@ -116,8 +116,8 @@ impl<'a> SecretKeyTrait for SignedSecretKeyOrSubkey<'a> {
 
     fn public_key(&self) -> Self::PublicKey {
         match self {
-            Self::Key(k) => PublicKeyOrSubkey::Key(k.public_key()),
-            Self::Subkey(k) => PublicKeyOrSubkey::Subkey(k.public_key()),
+            Self::Key(k) => PublicKeyOrSubkey::Key(Box::new(k.public_key())),
+            Self::Subkey(k) => PublicKeyOrSubkey::Subkey(Box::new(k.public_key())),
         }
     }
 }

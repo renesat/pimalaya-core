@@ -37,11 +37,11 @@ pub struct TcpBind {
 
 impl TcpBind {
     /// Create a new TCP binder using the given host and port.
-    pub fn new(host: impl ToString, port: u16) -> Box<dyn ServerBind> {
-        Box::new(Self {
+    pub fn new(host: impl ToString, port: u16) -> Self {
+        Self {
             host: host.to_string(),
             port,
-        })
+        }
     }
 }
 
